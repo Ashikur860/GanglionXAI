@@ -1,0 +1,317 @@
+% =========================================================================
+% ICTRI 2026 Official LaTeX Paper Template (Overleaf Zero-Timeout Ready)
+% International Conference on Technology Research & Innovation (ICTRI 2026)
+% Organizer: UpSkill Scholarly | New York, USA
+% Compile: pdflatex x 2 (Zero-Biber pure-LaTeX2e citation engine)
+% =========================================================================
+\documentclass[10pt,letterpaper,twocolumn]{article}
+
+\usepackage[letterpaper,top=0.75in,bottom=0.80in,left=0.625in,right=0.625in,columnsep=0.25in,headheight=13pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,booktabs,tabularx,amsmath,array}
+\usepackage{xcolor,fancyhdr,titlesec,caption,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}\urlstyle{same}
+
+% Muted gray color matching ICTRI 2026 Word template (#444444)
+\definecolor{ictrimuted}{HTML}{444444}
+
+% -------------------------------------------------------------------------
+% Pure-LaTeX2e IEEE Numbered Citation Engine (2-pass pdflatex only, 0 Biber)
+% Canonical BibTeX entries are stored in ref.bib.
+% Usage: \icite{key} -> [1], \icite{key1,key2} -> [1], [2], \iciterange{k1}{k2} -> [1]--[4]
+% -------------------------------------------------------------------------
+\makeatletter
+\newcommand{\defbibentry}[2]{\@namedef{bibnum@#1}{#2}}
+\DeclareRobustCommand{\icite}[1]{%
+  \def\bibsep{}%
+  \@for\@k:=#1\do{\bibsep[\hyperlink{bib:\@k}{\@nameuse{bibnum@\@k}}]\def\bibsep{, }}%
+}
+\DeclareRobustCommand{\iciterange}[2]{%
+  [\hyperlink{bib:#1}{\@nameuse{bibnum@#1}}]--[\hyperlink{bib:#2}{\@nameuse{bibnum@#2}}]%
+}
+\makeatother
+
+% Register citation numbers matching the References list below
+\defbibentry{zoller}{1}
+\defbibentry{teefey}{2}
+\defbibentry{wang}{3}
+\defbibentry{giard}{4}
+\defbibentry{kim}{5}
+\defbibentry{lee}{6}
+\defbibentry{hamalainen}{7}
+\defbibentry{pcos}{8}
+\defbibentry{skin}{9}
+\defbibentry{cogniguard}{10}
+\defbibentry{specklegan}{11}
+\defbibentry{kapoor}{12}
+\defbibentry{deepstroke}{13}
+\defbibentry{haralick}{14}
+\defbibentry{ojala}{15}
+\defbibentry{codemixed}{16}
+\defbibentry{cortes}{17}
+\defbibentry{breiman}{18}
+\defbibentry{friedman}{19}
+\defbibentry{cover}{20}
+\defbibentry{resnet}{21}
+\defbibentry{effnet}{22}
+\defbibentry{densenet}{23}
+\defbibentry{unet}{24}
+\defbibentry{gradcam}{25}
+\defbibentry{ig}{26}
+
+% -------------------------------------------------------------------------
+% Page Headers & Footers (Matching ICTRI_2026_Paper_Template v4.docx)
+% -------------------------------------------------------------------------
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Page 1 style: Conference header on left, Copyright on left + centered page 1
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyhead[L]{\fontsize{8}{10}\selectfont\textit{\textcolor{ictrimuted}{2026 International Conference on Technology Research \& Innovation (ICTRI 2026), New York, USA}}}%
+    \fancyfoot[L]{\fontsize{8}{10}\selectfont\textcolor{ictrimuted}{\textcopyright UpSkill Scholarly (ICTRI 2026)}}%
+  \fancyfoot[C]{\fontsize{8}{10}\selectfont\textcolor{ictrimuted}{\thepage}}%
+}
+
+% Pages 2+ style: Conference header on left, centered page number only
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8}{10}\selectfont\textit{\textcolor{ictrimuted}{2026 International Conference on Technology Research \& Innovation (ICTRI 2026), New York, USA}}}
+\fancyfoot[C]{\fontsize{8}{10}\selectfont\textcolor{ictrimuted}{\thepage}}
+
+% -------------------------------------------------------------------------
+% IEEE Typography, Headings, Captions & Spacing
+% -------------------------------------------------------------------------
+\setlength{\parindent}{0.18in}
+\setlength{\parskip}{0pt}
+
+% Section (Level 1): Centered 10pt Small Caps Roman Numerals
+\titleformat{\section}[block]
+  {\normalfont\fontsize{10}{12}\selectfont\centering\scshape}
+  {\thesection.}
+  {0.45em}
+  {}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+\renewcommand{\thesection}{\Roman{section}}
+
+% Subsection (Level 2): Left-aligned 10pt Italic Letters
+\titleformat{\subsection}[block]
+  {\normalfont\fontsize{10}{12}\selectfont\itshape\raggedright}
+  {\thesubsection.}
+  {0.4em}
+  {}
+\titlespacing*{\subsection}{0pt}{6pt plus 1pt minus 1pt}{2pt plus 1pt}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+
+% Captions: 8pt IEEE style
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{TABLE}
+\captionsetup[figure]{font={footnotesize},labelfont={normalfont},labelsep=period,justification=centering,skip=4pt}
+\captionsetup[table]{font={footnotesize,sc},labelfont={normalfont},labelsep=newline,justification=centering,skip=3pt}
+\renewcommand{\thetable}{\Roman{table}}
+
+% -------------------------------------------------------------------------
+% Document Content (Single main.tex — Edit Sections Directly Below)
+% -------------------------------------------------------------------------
+
+\begin{document}
+\twocolumn[{
+  \begin{center}
+    {\fontsize{22}{25}\selectfont GanglionXAI: Leakage-Aware Ganglion Cyst Detection from Ultrasound with Sonographic-Feature Fusion and Explanation-Consistency Auditing on a Synthetic Phantom Benchmark\par}
+    \vspace{7pt}
+    {\fontsize{11}{13}\selectfont Mahtab Hasan\textsuperscript{1}, Shahriar Nazim Tousif\textsuperscript{1}, and Md. Ashikur Rahaman\textsuperscript{1}\par}
+    \vspace{4pt}
+    {\fontsize{9}{11}\selectfont \textit{\textsuperscript{1}Department of Computer Science and Engineering, Daffodil International University, Dhaka, Bangladesh}\\
+    Corresponding author: Ashikur241-15-128@diu.edu.bd; Mahtab Hasan: mahtabhasan203@gmail.com; Shahriar Nazim Tousif: shahriartousif531@gmail.com\par}
+    \vspace{10pt}
+  \end{center}
+}]
+\thispagestyle{firstpage}
+
+\noindent{\fontsize{9}{11}\selectfont \textbf{\textit{Abstract---}} \textbf{Ganglion cysts are the most common soft-tissue masses of the hand and wrist, yet no public labeled ultrasound dataset exists for benchmarking detection models; prior automated studies used small private collections. This paper presents GanglionXAI, a leakage-aware, explanation-audited pipeline evaluated on a clearly labeled synthetic ultrasound phantom benchmark: 2,400 images from 800 simulated cases (400 ganglion, 400 other masses or normal), generated from literature-reported sonographic signs (anechoic to hypoechoic multiloculated lesions, septa, posterior enhancement, pedicle) against solid, lipomatous, synovial-cyst, hematoma and normal mimics, with case-disjoint splits and verified zero case or exact-duplicate overlap. Five machine-learning baselines on 40 handcrafted sonographic features, three deep classifiers (ResNet50, EfficientNet-B0, DenseNet121) and a U-Net segmenter were trained, with thresholds and fusion weights selected on validation data only. On the held-out test set (n=360), the validation-weighted fusion achieved accuracy 93.9\%, precision 93.9\%, recall 93.9\%, F1 93.9\% and ROC-AUC 0.983; U-Net segmentation reached Dice 95.1\% and IoU 91.3\%. Grad-CAM and Integrated Gradients were audited against ground-truth lesion masks (inside-mask saliency 18.0\% and 26.3\%, respectively). Because the benchmark is synthetic, these results show pipeline feasibility and evaluation discipline, not clinical performance; validation on real patient ultrasound is required before any clinical claim.}}\par\vspace{4pt}
+\noindent{\fontsize{9}{11}\selectfont \textbf{\textit{Index Terms---}} \textbf{Ganglion cyst, ultrasound, synthetic phantom benchmark, deep learning, U-Net, explainable AI, Grad-CAM, Integrated Gradients, data leakage, soft-tissue mass.}}\par\vspace{6pt}
+
+\section{Introduction}
+Ganglion cysts are benign, mucin-filled pseudocysts arising from joint capsules or tendon sheaths and are the most common soft-tissue mass of the hand and wrist \icite{zoller}. Ultrasonography is the first-line imaging test when the diagnosis is uncertain, the lesion is occult, or a solid mass must be excluded \icite{zoller},\icite{teefey}. A typical ganglion is a well-defined anechoic to hypoechoic, uni- or multiloculated lesion with internal septations, posterior acoustic enhancement and often a pedicle communicating with the adjacent joint or tendon sheath \icite{teefey},\icite{wang},\icite{giard}. Appearances vary, however: small ganglia are often hypoechoic without posterior enhancement and may contain internal echogenic debris \icite{wang}. The differential diagnosis includes solid tumors, lipomas, synovial cysts, hematomas and normal structures \icite{giard}, so a detector must separate ganglia from several distinct mimics, not from healthy tissue alone.
+
+Automated ganglion analysis is a small literature. Kim et al. segmented wrist ganglia in 120 private ultrasound images using DBSCAN with fuzzy C-means \icite{kim}; Lee et al. extracted surgically confirmed ganglia in 90 images with fuzzy stretching and fuzzy C-means quantization \icite{lee}; Hamalainen et al. detected wrist ganglia in MRI with segmenting convolutional neural networks (CNNs) in 58 studies (mean true-positive rate 0.57 at 0.4 false positives per study) \icite{hamalainen}. These data are private and small, and we found no public, labeled ganglion cyst ultrasound dataset on Kaggle, Hugging Face, Roboflow Universe or Zenodo. Without shared data, methods cannot be compared, leakage cannot be audited, and explanation quality cannot be checked against reference masks.
+
+This paper therefore takes a transparent route: a synthetic ultrasound phantom benchmark whose lesion signs are parameterized from the sonographic literature \icite{teefey},\icite{wang},\icite{giard}, generated with known ground-truth masks (Fig. 1), and evaluated with the leakage-aware, explanation-audited protocol of our prior healthcare studies: a duplicate-audited explainable benchmark for polycystic ovary syndrome ultrasound \icite{pcos}, mask-guided skin lesion segmentation and classification with explanation-consistency auditing \icite{skin}, and leakage-resistant explainable automated machine learning for cognitive-decline risk prediction \icite{cogniguard}. The benchmark is a proof of concept for pipeline development and evaluation discipline; it is not patient data and its scores must not be read as clinical performance. Its value is that every design choice, split and explanation can be inspected and reproduced before real data are collected. Contributions:
+
+\noindent\textbullet\hspace{0.6em}A labeled synthetic ganglion ultrasound phantom benchmark (2,400 images, 800 cases) with five negative mimic classes, ground-truth masks, a duplicate audit and case-disjoint splits with verified zero overlap.\par
+\noindent\textbullet\hspace{0.6em}A sonographic-feature machine-learning (ML) suite (five models) encoding cyst signs, compared with three deep classifiers and a U-Net segmenter (four deep-learning models).\par
+\noindent\textbullet\hspace{0.6em}Validation-weighted fusion of deep and handcrafted-feature models, with all thresholds and weights chosen without touching the test set.\par
+\noindent\textbullet\hspace{0.6em}Quantitative explanation-consistency auditing of Grad-CAM and Integrated Gradients against ground-truth masks, rather than qualitative saliency inspection alone.\par
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_samples.png}
+\caption{Synthetic phantom samples by class/subtype with ground-truth contour (red). All images are simulated.}
+\end{figure}
+
+\section{Related Work}
+\subsection{Sonographic Appearance and Automated Analysis}
+Teefey et al. described the classic anechoic, well-defined ganglion with posterior enhancement and a demonstrable neck or pedicle \icite{teefey}. Wang et al. showed appearances vary: among 20 wrist ganglia, half were anechoic, eight had septations, eight contained internal echogenic areas and fifteen showed posterior enhancement, while small ganglia often appeared hypoechoic without enhancement \icite{wang}. Giard and Pineda found ganglion and synovial cysts share anechoic-to-hypoechoic echogenicity, uni- or multilocular configuration with septations and thin borders, differing mainly in compressibility and location \icite{giard}. Our phantom follows these descriptions: ganglia are anechoic to hypoechoic, often multiloculated with septa, posterior enhancement and an optional pedicle, with an atypical hypoechoic subgroup; synovial cysts are the closest mimic, while solid masses, lipomas and hematomas provide echogenicity and texture contrasts.
+
+Prior automation used private data. Kim et al. combined DBSCAN with fuzzy C-means to segment wrist ganglia in 120 ultrasound images \icite{kim}; Lee et al. extracted 86 of 90 surgically confirmed cases, aiming to delineate daughter cysts and the pedicle \icite{lee}; Hamalainen et al. fused CNN segmentations from orthogonal MRI series, reaching a mean F-score of 0.53 as a proof of concept \icite{hamalainen}. None of these datasets is public, none reports ganglion-versus-mimic classification with case-disjoint evaluation, and none audits explanations against masks. This work complements them with a reproducible synthetic benchmark and an auditable protocol transferable to real collections.
+
+\subsection{Synthetic Ultrasound, Leakage and Prior Work}
+Synthetic ultrasound is an established response to scarce labeled data: SpeckleGAN, for example, uses a physics-inspired speckle layer to augment small training sets \icite{specklegan}. Synthetic benchmarks nevertheless measure agreement with the simulator's assumptions, so benchmark and clinical performance must be reported separately. Leakage, where near-duplicates or images from the same patient appear in both training and test sets, is a documented cause of inflated medical machine-learning results \icite{kapoor}. Our protocol therefore splits by simulated case, audits exact and perceptual duplicates, and selects every threshold and fusion weight on validation data only. It continues our leakage-aware, explainable healthcare line: DeepStrokeGuard paired explainable deep learning with class-imbalance handling for stroke detection \icite{deepstroke}; CogniGuard-ML applied leakage-resistant explainable automated machine learning to cognitive-decline risk \icite{cogniguard}; our companion polycystic ovary syndrome study audited duplicate ultrasound images before benchmarking \icite{pcos}; and LesionMask-XAI transferred mask-guided classification with explanation auditing to dermoscopy \icite{skin}. GanglionXAI adds sonographic-feature fusion and subtype-wise error analysis in a new organ system.
+
+\section{Synthetic Phantom Benchmark And Eda}
+\subsection{Why Synthetic, and Phantom Generation}
+We searched Kaggle, Hugging Face Datasets, Roboflow Universe and Zenodo and found no public labeled ganglion cyst dataset; published collections are private \icite{kim},\icite{lee},\icite{hamalainen}. Rather than mislabel other cyst types as ganglia or scrape unlicensed clinical figures, we generated a synthetic B-mode phantom. Every image is simulated, the generator and seeds are released, and no patient data or clinical claims are involved. The problem is designed to be nontrivial: negatives include the closest mimic (synovial cyst) and heterogeneous masses, and a subgroup of ganglia is atypical in the sense of Wang et al. \icite{wang}.
+
+Each simulated case has subject-level tissue parameters (skin line, fat/muscle echogenicity and depths, tendon position, optional bone surface with shadowing, vessels) shared across three probe views with jitter in lesion position, size, gain, attenuation, speckle and noise. Lesions are lobulated blobs with soft margins. Ganglia are anechoic to hypoechoic, uni- or multiloculated (72\% multiloculated), with 0-4 septa, posterior enhancement, an optional pedicle and variable debris; 18\% are atypical, with weaker enhancement and more debris. Negatives are solid masses (hypoechoic, heterogeneous, occasional calcific foci), lipomas (echogenic, striated), synovial cysts (anechoic, elongated, fewer septa, moderate enhancement), hematomas (heterogeneous, irregular margins) and normal cases. Speckle is multiplicative gamma noise with blur and additive noise, approximating B-mode texture \icite{specklegan}. Images are 128 x 128 pixels with ground-truth masks (empty for normal cases).
+
+\subsection{Audit, Splitting and EDA}
+The benchmark contains 2400 images from 800 cases: 1,200 ganglion and 1,200 non-ganglion (240 each of solid, lipoma, synovial, hematoma, normal). An MD5 audit found 2400 unique images and 2383 unique 8 x 8 perceptual hashes, so no exact duplicates exist. Cases were split stratified by label into train (560 cases, 1,680 images), validation (120, 360) and test (120, 360), with all three views of a case in one split (Table I); overlap verification found zero shared cases and zero shared MD5 hashes between every pair of splits, following the duplicate-first audit of our polycystic ovary syndrome benchmark \icite{pcos}. Figure 2 shows balanced subtypes and overlapping mask-area distributions (mean mask area 7.0\% of the image), so lesion size alone does not separate the classes. Acquisition parameters (gain, attenuation, tissue echogenicity, lesion size/position) use identical distributions for both classes, so there is no source or device confound; the only systematic differences are the lesion signs.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_eda.png}
+\caption{Class/subtype distribution (left) and lesion mask-area distribution by subtype (right).}
+\end{figure}
+
+\begin{table}[!t]\caption{Dataset Composition And Case-Disjoint Splits}\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Split & Cases & Images & Ganglion & Non-ganglion \\
+\midrule
+Train & 560 & 1,680 & 840 & 840 \\
+Validation & 120 & 360 & 180 & 180 \\
+Test & 120 & 360 & 180 & 180 \\
+Total & 800 & 2,400 & 1,200 & 1,200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methodology}
+Figure 3 summarizes the GanglionXAI pipeline.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_methodology.png}
+\caption{Pipeline: phantom generation, case-disjoint audit/split, sonographic-feature ML and deep models, validation-weighted fusion, explanation auditing.}
+\end{figure}
+
+\subsection{Preprocessing and Augmentation}
+Images are used at 128 x 128 pixels. For feature extraction, median denoising reduces speckle, contrast-limited adaptive histogram equalization (CLAHE) normalizes local contrast, and Gaussian smoothing suppresses residual noise (Fig. 4, top). Deep classifiers receive ImageNet-normalized three-channel inputs. Augmentation is training-only: horizontal flipping for classifier heads and U-Net, with rotation, zoom and gain jitter illustrated in Fig. 4 (bottom); validation/test images are never augmented, except declared horizontal-flip test-time augmentation for the deep classifiers, applied uniformly.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_preproc_aug.png}
+\caption{Preprocessing (top: raw, median, CLAHE, Gaussian) and training-only augmentation (bottom: flip, rotation, zoom, gain).}
+\end{figure}
+
+\subsection{Sonographic Features and ML Baselines}
+Forty handcrafted features are computed from pixels only, never from generator parameters. A candidate lesion is the largest dark connected component after percentile thresholding and morphological opening, excluding the deep shadow band. Features cover candidate area, width, height, eccentricity, solidity and perimeter ratio; internal echogenicity statistics (mean, standard deviation, percentiles, dark/bright fractions); surrounding-ring echogenicity and its difference from the interior; posterior enhancement (column below the lesion versus lateral columns at the same depth); septa fraction from morphological top-hat response inside the candidate; margin gradient strength; and global texture via gray-level co-occurrence features \icite{haralick}, local binary pattern histograms \icite{ojala} and intensity percentiles. Tailored feature engineering with classical baselines is a recurring choice in our work, including code-mixed sentiment analysis \icite{codemixed}; here features are grounded in sonographic cyst signs \icite{teefey},\icite{wang}. Five ML baselines are trained: logistic regression, support vector machine (SVM, radial basis kernel) \icite{cortes}, random forest \icite{breiman}, gradient boosting \icite{friedman} and k-nearest neighbors \icite{cover}, with standardization where appropriate.
+
+\subsection{Deep Classifiers and U-Net Segmentation}
+Three deep classifiers use frozen ImageNet-pretrained encoders - ResNet50 \icite{resnet}, EfficientNet-B0 \icite{effnet} and DenseNet121 \icite{densenet} - with a trained multilayer perceptron head (dropout, 128-unit hidden layer) on standardized pooled features, optimized with AdamW. Training uses original and flipped training images; the checkpoint with best validation ROC-AUC is retained, and test probabilities average both views. Freezing the encoder limits overfitting on a small benchmark, keeps CPU training reproducible, and makes backbones directly comparable. The fourth deep model is a U-Net \icite{unet} (16-channel base) trained from scratch on lesion masks with combined binary cross-entropy and Dice loss, flip augmentation and AdamW; the best-validation-Dice checkpoint is retained. Segmentation is scored by Dice, intersection over union (IoU), pixel accuracy, sensitivity and specificity, including empty-mask normal cases.
+
+\subsection{Fusion and Explainable AI}
+The fusion ensemble is a convex combination of the mean probability of the three deep classifiers and the best ML baseline by validation ROC-AUC, with weight and decision threshold selected on validation data only; validation selected a deep-ensemble weight of 1.00, i.e. the handcrafted-feature model did not improve validation ROC-AUC beyond the deep ensemble, which we report rather than force a nonzero weight. The same validation-only threshold rule applies to every model, following CogniGuard-ML \icite{cogniguard}. Two explanation methods are applied to EfficientNet-B0: Grad-CAM \icite{gradcam} (last-convolution gradient localization) and Integrated Gradients \icite{ig} (path attribution from a black baseline). Explanation consistency is quantified on all test ganglion images against ground-truth masks via inside-mask saliency fraction, pointing-game accuracy (saliency peak inside the mask) and IoU of the top-20\% saliency region with the mask, extending the auditing of LesionMask-XAI \icite{skin} and the Grad-CAM inspection in our polycystic ovary syndrome study \icite{pcos} to exact masks.
+
+\section{Experimental Setup}
+The task is binary: ganglion versus non-ganglion (solid, lipoma, synovial, hematoma, normal). Classes are balanced, so accuracy, precision, recall and F1 are directly comparable and a 90\% target is meaningful for each. Metrics are accuracy, precision, recall (sensitivity), specificity, F1, ROC-AUC and precision-recall AUC, with confusion matrices; segmentation metrics are Dice, IoU, pixel accuracy, sensitivity and specificity. Seeds are fixed (generator 20261217; split/training 42). Deep heads train 40 epochs, batch 64, learning rate $10^{-3}$; the U-Net trains 8 epochs, batch 32, 96 x 96 input, learning rate $10^{-3}$. Experiments run on CPU; code, splits, metrics and figures are released so the benchmark can be regenerated exactly, with no clinical deployment claim.
+
+\begin{equation}\mathrm{Accuracy} = (TP+TN)/(TP+TN+FP+FN)\end{equation}
+\begin{equation}\mathrm{Precision} = TP/(TP+FP),  \mathrm{Recall} = TP/(TP+FN)\end{equation}
+\begin{equation}\mathrm{F1} = 2 x \mathrm{Precision} x \mathrm{Recall}/(\mathrm{Precision}+\mathrm{Recall})\end{equation}
+\section{Results And Discussion}
+\subsection{Classification}
+\begin{table}[!t]\caption{Test Classification Results (N=360, Thresholds From Validation)}\centering\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Model & Acc. (\%) & Prec. (\%) & Recall (\%) & F1 (\%) & ROC-AUC \\
+\midrule
+Logistic Regression & 82.2 & 90.8 & 71.7 & 80.1 & 0.906 \\
+SVM (RBF) & 85.6 & 91.6 & 78.3 & 84.4 & 0.931 \\
+Random Forest & 87.8 & 94.2 & 80.6 & 86.8 & 0.939 \\
+Gradient Boosting & 83.6 & 94.8 & 71.1 & 81.3 & 0.935 \\
+KNN & 79.2 & 86.7 & 68.9 & 76.8 & 0.884 \\
+ResNet50 & 91.1 & 93.0 & 88.9 & 90.9 & 0.966 \\
+EfficientNet-B0 & 92.2 & 91.3 & 93.3 & 92.3 & 0.978 \\
+DenseNet121 & 92.5 & 93.7 & 91.1 & 92.4 & 0.978 \\
+Fusion (DL ensemble + Gradient Boosting) & 93.9 & 93.9 & 93.9 & 93.9 & 0.983 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table II and Fig. 5 summarize test classification. Among ML baselines, Gradient Boosting is strongest by validation ROC-AUC (test accuracy 83.6\%, precision 94.8\%, recall 71.1\%, F1 81.3\%), showing the handcrafted signs - especially internal echogenicity, septa fraction and posterior enhancement - carry substantial signal, although all five ML models remain below 90\% accuracy and F1. Among deep classifiers, DenseNet121 leads (accuracy 92.5\%, precision 93.7\%, recall 91.1\%, F1 92.4\%); EfficientNet-B0 and DenseNet121 both exceed 90\% on accuracy, precision, recall and F1. The validation-weighted fusion (Fusion (DL ensemble + Gradient Boosting), deep weight 1.00) reaches accuracy 93.9\%, precision 93.9\%, recall 93.9\%, F1 93.9\%, specificity 93.9\% and ROC-AUC 0.983, with TP=169, TN=169, FP=11, FN=11 (Fig. 6). Training curves (Fig. 5, top) converge without validation collapse, and Fig. 6 (bottom) shows ROC and precision-recall curves.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_training_comparison.png}
+\caption{Deep-head training loss and validation ROC-AUC (top); test accuracy/precision/recall/F1 for all models (bottom). Dashed lines mark 0.90/90\%.}
+\end{figure}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_confusion_roc.png}
+\caption{Test confusion matrices (top: best ML, best deep, fusion) and ROC/precision-recall curves (bottom).}
+\end{figure}
+
+\subsection{Segmentation}
+The U-Net segments phantom lesions with test Dice 95.1\%, IoU 91.3\%, pixel accuracy 99.4\%, sensitivity 96.0\% and specificity 99.6\% (validation Dice 95.9\%; Fig. 7). Exact masks make this an upper-bound style measurement: on real ultrasound, expert masks disagree at boundaries and Dice would be lower, as in the private-data studies of Kim et al. \icite{kim} and Lee et al. \icite{lee}.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_unet_seg.png}
+\caption{U-Net training loss and validation Dice/IoU (top); segmentation examples - image, ground truth, prediction, overlay (bottom).}
+\end{figure}
+
+\subsection{Subtype Errors and the 90\% Question}
+Subtype-wise fusion correct rates are: ganglion 93.9\%, solid 100.0\%, lipoma 100.0\%, synovial 79.5\%, hematoma 88.9\%, normal 100.0\% (Fig. 8). Errors concentrate where sonographic overlap is expected by design: synovial cysts share anechoic content and posterior enhancement with ganglia \icite{giard}, and atypical hypoechoic ganglia with debris resemble solid or hematoma masses \icite{wang}. As in DeepStrokeGuard \icite{deepstroke}, explanation and overlap handling must be designed together; here classes are balanced, so the limiter is genuine sign overlap, not prevalence. Fusion accuracy (93.9\%), precision (93.9\%), recall (93.9\%) and F1 (93.9\%) are reported exactly as measured, with no test-set tuning and no rounding across 90\%; any model below 90\% in Table II is below target on that metric. Improvement must come from better ganglion-versus-synovial separation and atypical-ganglion recognition, ideally with Doppler/compressibility data a static B-mode phantom cannot provide \icite{giard}.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_subtype.png}
+\caption{Fusion correct rate by test subtype; dashed line marks 90\%.}
+\end{figure}
+
+\subsection{Explanation Consistency}
+On 180 test ganglion images, Grad-CAM places 18.0\% of saliency mass inside the ground-truth mask (pointing-game 42.2\%, top-20\% IoU 21.7\%), while Integrated Gradients places 26.3\% inside (pointing-game 74.4\%, top-20\% IoU 24.6\%), i.e. Integrated Gradients is more lesion-focused on inside-mask mass (Figs. 9-10). Masks cover only about 8.4\% of image area for ganglion cases, so fractions well above the area fraction indicate explanations concentrate on the lesion, not background tendon or bone. The methods need not agree: Grad-CAM is coarse and region-based, Integrated Gradients pixel-level and speckle-sensitive. Reporting both quantitatively prevents showing one attractive heatmap as evidence of correctness \icite{skin}.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_xai_examples.png}
+\caption{Explanation examples with mask contour: Grad-CAM (top rows) and Integrated Gradients (bottom rows).}
+\end{figure}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_xai_consistency.png}
+\caption{Explanation-consistency metrics on test ganglion images.}
+\end{figure}
+
+\section{Limitations}
+The central limitation is that the benchmark is synthetic. The phantom encodes literature-described signs \icite{teefey},\icite{wang},\icite{giard} with simplified physics: no probe pressure or compressibility, Doppler flow, patient motion, scanner artifacts or anatomical variability beyond parameterized layers. Scores estimate performance against the simulator's assumptions, not patients, and will not transfer numerically to clinical ultrasound; frozen ImageNet encoders may exploit generator texture regularities, negative classes are simulated mimics rather than confirmed diagnoses, and prevalence is balanced rather than clinical. Correct use is pipeline development, teaching and pre-registration of an evaluation protocol; the necessary next step is a real, ethics-approved, case-disjoint ultrasound collection with expert masks, external-site validation and calibration analysis before any diagnostic claim. We release the generator so its assumptions can be criticized and improved.
+
+\section{Conclusion}
+GanglionXAI provides a leakage-aware, explanation-audited pipeline for ganglion cyst detection where no public labeled ultrasound dataset exists. On a transparent synthetic phantom benchmark with case-disjoint splits, sonographic-feature ML, three deep classifiers and a U-Net were compared under identical rules; the validation-weighted fusion achieved test accuracy 93.9\%, precision 93.9\%, recall 93.9\% and F1 93.9\%, U-Net Dice reached 95.1\%, and Grad-CAM/Integrated Gradients explanations were quantified against exact masks. The contribution is the auditable benchmark and protocol - continuing our prior leakage-aware explainable healthcare studies \icite{pcos},\icite{skin},\icite{cogniguard} - ready to be re-run unchanged on real patient data.
+
+\section{Ethics And Data Availability}
+No human or animal subjects, patient images or personal data were used; all images are synthetic, generated by the released code with fixed seeds. The generator, splits, feature definitions, training code, metrics and figures are in the supplementary material. Clinical use is explicitly out of scope until validation on real, ethics-approved patient ultrasound with external-site testing.
+
+\section*{References}
+\fontsize{8}{10}\selectfont
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:zoller}{}[1] S. D. Zoller, N. R. Benner, and N. P. Iannuzzi, ``Ganglions in the hand and wrist: Advances in 2 decades," Journal of the American Academy of Orthopaedic Surgeons, vol. 31, no. 2, pp. e58-e67, Jan. 2023, doi: 10.5435/JAAOS-D-22-00105.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:teefey}{}[2] S. A. Teefey, N. Dahiya, W. D. Middleton, R. H. Gelberman, and M. I. Boyer, ``Ganglia of the hand and wrist: A sonographic analysis," AJR American Journal of Roentgenology, vol. 191, no. 3, pp. 716-720, Sep. 2008, doi: 10.2214/AJR.07.3438.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:wang}{}[3] G. Wang, J. A. Jacobson, F. Y. Feng, G. Girish, E. M. Caoili, and C. Brandon, ``Sonography of wrist ganglion cysts: Variable and noncystic appearances," Journal of Ultrasound in Medicine, vol. 26, no. 10, pp. 1323-1328, Oct. 2007, doi: 10.7863/jum.2007.26.10.1323.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:giard}{}[4] M. Giard and C. Pineda, ``Ganglion cyst versus synovial cyst? Ultrasound characteristics through a review of the literature," Rheumatology International, vol. 35, no. 4, pp. 597-605, Apr. 2015, doi: 10.1007/s00296-014-3120-1.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:kim}{}[5] K. B. Kim, D. H. Song, and H. J. Park, ``Intelligent automatic segmentation of wrist ganglion cysts using DBSCAN and fuzzy C-means," Diagnostics, vol. 11, no. 12, p. 2329, Dec. 2021, doi: 10.3390/diagnostics11122329.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:lee}{}[6] S. J. Lee, D. H. Song, K. B. Kim, and H. J. Park, ``Efficient fuzzy image stretching for automatic ganglion cyst extraction using fuzzy C-means quantization," Applied Sciences, vol. 11, no. 24, p. 12094, Dec. 2021, doi: 10.3390/app112412094.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:hamalainen}{}[7] M. Hamalainen, M. Sormaala, T. Kaseva, E. Salli, S. Savolainen, and M. Kangasniemi, ``Automated detection of wrist ganglia in MRI using convolutional neural networks," BMC Musculoskeletal Disorders, vol. 26, no. 1, p. 760, Aug. 2025, doi: 10.1186/s12891-025-09011-1.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:pcos}{}[8] M. A. Rahaman, S. N. Tousif, and S. F. Sadik, ``Leakage-aware explainable deep learning for polycystic ovary syndrome detection from ultrasound images: A duplicate-audited benchmark," in Proc. 2026 International Conference on Technology Research and Innovation (ICTRI 2026), New York, USA, 2026. (Companion manuscript.)\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:skin}{}[9] M. A. Rahaman, S. N. Tousif, and S. F. Sadik, ``LesionMask-XAI: Leakage-aware skin lesion segmentation, prediction and classification with mask-guided deep learning and explanation-consistency auditing," in Proc. 2026 International Conference on Technology Research and Innovation (ICTRI 2026), New York, USA, 2026. (Companion manuscript.)\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:cogniguard}{}[10] S. F. Sadik, F. J. Safa, M. P. Hasan, M. F. Mahamud, M. M. Uday, and M. A. Rahaman, ``CogniGuard-ML: A leakage-resistant explainable automated machine learning framework for early cognitive function decline risk prediction using population health data," in Proc. 2026 IEEE 29th International Conference on Computer and Information Technology (ICCIT 2026), 2026, Paper ID 264.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:specklegan}{}[11] L. Bargsten and A. Schlaefer, ``SpeckleGAN: A generative adversarial network with an adaptive speckle layer to augment limited training data for ultrasound image processing," International Journal of Computer Assisted Radiology and Surgery, vol. 15, no. 9, pp. 1427-1436, Sep. 2020, doi: 10.1007/s11548-020-02203-1.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:kapoor}{}[12] S. Kapoor and A. Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science," Patterns, vol. 4, no. 9, p. 100804, Sep. 2023, doi: 10.1016/j.patter.2023.100804.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:deepstroke}{}[13] S. A. Mahmud, M. S. Ahmed, M. F. Jaman, M. A. Rahaman, M. M. Islam, and S. F. Sadik, ``DeepStrokeGuard: Explainable and deployable deep learning for brain stroke detection with class imbalance handling," in Proc. 2026 International Conference on Power, Electronics, Communications, Computing, and Intelligent Infrastructure (PECCII), IEEE, 2026, doi: 10.1109/PECCII70991.2026.11661895.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:haralick}{}[14] R. M. Haralick, K. Shanmugam, and I. Dinstein, ``Textural features for image classification," IEEE Transactions on Systems, Man, and Cybernetics, vol. SMC-3, no. 6, pp. 610-621, Nov. 1973, doi: 10.1109/TSMC.1973.4309314.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:ojala}{}[15] T. Ojala, M. Pietikainen, and T. Maenpaa, ``Multiresolution gray-scale and rotation invariant texture classification with local binary patterns," IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 24, no. 7, pp. 971-987, Jul. 2002, doi: 10.1109/TPAMI.2002.1017623.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:codemixed}{}[16] M. F. Jaman, S. A. Mahmud, M. A. Rahaman, M. M. Islam, S. S. Shouma, and S. Ahmed, ``Code-mixed Bangla-English sentiment and emotion analysis in YouTube news comments: A tailored machine learning approach," in Proc. ICEFRONT 2026, Mawlana Bhashani Science and Technology University, Bangladesh, 2026, Paper ID 327. (Accepted.)\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:cortes}{}[17] C. Cortes and V. Vapnik, ``Support-vector networks," Machine Learning, vol. 20, no. 3, pp. 273-297, Sep. 1995, doi: 10.1007/BF00994018.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:breiman}{}[18] L. Breiman, ``Random forests," Machine Learning, vol. 45, no. 1, pp. 5-32, Oct. 2001, doi: 10.1023/A:1010933404324.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:friedman}{}[19] J. H. Friedman, ``Greedy function approximation: A gradient boosting machine," Annals of Statistics, vol. 29, no. 5, pp. 1189-1232, Oct. 2001, doi: 10.1214/aos/1013203451.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:cover}{}[20] T. Cover and P. Hart, ``Nearest neighbor pattern classification," IEEE Transactions on Information Theory, vol. 13, no. 1, pp. 21-27, Jan. 1967, doi: 10.1109/TIT.1967.1053964.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:resnet}{}[21] K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition," in Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR), Las Vegas, NV, USA, Jun. 2016, pp. 770-778, doi: 10.1109/CVPR.2016.90.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:effnet}{}[22] M. Tan and Q. V. Le, ``EfficientNet: Rethinking model scaling for convolutional neural networks," in Proc. 36th International Conference on Machine Learning (ICML), Long Beach, CA, USA, Jun. 2019, pp. 6105-6114.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:densenet}{}[23] G. Huang, Z. Liu, L. van der Maaten, and K. Q. Weinberger, ``Densely connected convolutional networks," in Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR), Honolulu, HI, USA, Jul. 2017, pp. 4700-4708, doi: 10.1109/CVPR.2017.243.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:unet}{}[24] O. Ronneberger, P. Fischer, and T. Brox, ``U-Net: Convolutional networks for biomedical image segmentation," in Medical Image Computing and Computer-Assisted Intervention (MICCAI), Munich, Germany, Oct. 2015, pp. 234-241, doi: 10.1007/978-3-319-24574-4\_28.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:gradcam}{}[25] R. R. Selvaraju et al., ``Grad-CAM: Visual explanations from deep networks via gradient-based localization," in Proc. IEEE International Conference on Computer Vision (ICCV), Venice, Italy, Oct. 2017, pp. 618-626, doi: 10.1109/ICCV.2017.74.\par\vspace{1pt}
+\noindent\hangindent=0.22in\hangafter=1 \hypertarget{bib:ig}{}[26] M. Sundararajan, A. Taly, and Q. Yan, ``Axiomatic attribution for deep networks," in Proc. 34th International Conference on Machine Learning (ICML), Sydney, Australia, Aug. 2017, pp. 3319-3328.\par\vspace{1pt}
+\end{document}
